@@ -115,14 +115,14 @@ img{max-width:100%;display:block}
 
 /* ===================== Ticker ===================== */
 .ticker{
-  position:fixed;top:59px;left:0;right:0;z-index:55;height:26px;overflow:hidden;
+  position:fixed;top:var(--tb,59px);left:0;right:0;z-index:55;height:auto;overflow:hidden;
   background:rgba(5,7,10,.78);border-bottom:1px solid var(--line);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim);
 }
 .ticker-track{display:flex;width:max-content;animation:marquee 46s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
-.ticker-track span{display:inline-flex;gap:8px;padding:5px 18px;white-space:nowrap;border-right:1px solid var(--line)}
+.ticker-track span{display:inline-flex;align-items:center;gap:8px;padding:7px 20px;white-space:nowrap;line-height:1.5;border-right:1px solid var(--line)}
 .ticker-track b{font-weight:700}
 .dn{color:var(--red)}
 .up{color:var(--green)}
@@ -131,7 +131,7 @@ img{max-width:100%;display:block}
 /* ===================== Hero ===================== */
 .hero{
   min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-  padding:126px var(--pad) 60px;position:relative;
+  padding:calc(var(--tb,59px) + var(--th,32px) + 36px) var(--pad) 60px;position:relative;
 }
 .hero-inner{max-width:var(--maxw);margin:0 auto;width:100%}
 .eyebrow{
@@ -407,8 +407,6 @@ footer{padding:clamp(50px,8vw,84px) 0 40px;border-top:1px solid var(--line);posi
   .slogan .cn{letter-spacing:.3em}
 }
 @media(max-width:560px){
-  .ticker{top:57px}
-  .hero{padding-top:118px}
   .hero-actions .btn{flex:1 1 100%;justify-content:center}
   .grid-firms{grid-template-columns:1fr}
   .grid-people{grid-template-columns:1fr 1fr;gap:10px}
@@ -888,6 +886,22 @@ const CASES = [
     }
   }
   tick();
+})();
+
+/* ================= Bar sync ================= */
+(function(){
+  function sync(){
+    var r = document.documentElement.style;
+    var tb = document.querySelector('.topbar');
+    var tk = document.querySelector('.ticker');
+    if(tb) r.setProperty('--tb', tb.getBoundingClientRect().height + 'px');
+    if(tk) r.setProperty('--th', tk.getBoundingClientRect().height + 'px');
+  }
+  sync();
+  setTimeout(sync, 80);
+  window.addEventListener('load', sync);
+  window.addEventListener('resize', sync);
+  if(window.fonts && document.fonts.ready){ document.fonts.ready.then(sync); }
 })();
 
 /* ================= Icons ================= */
